@@ -4,4 +4,5 @@ module Java_Learning {
     requires jdk.unsupported;
     requires java.net.http;
     requires java.desktop;
+    requires jdk.httpserver;
 }
