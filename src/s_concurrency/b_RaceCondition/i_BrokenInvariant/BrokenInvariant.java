@@ -31,7 +31,7 @@ class NumberRange {
 }
 
 public class BrokenInvariant {
-    static void main(String[] args) throws InterruptedException {
+    public static void main(String[] args) throws InterruptedException {
        NumberRange r = new NumberRange();
        AtomicBoolean stop = new AtomicBoolean(false);
        AtomicInteger violations = new AtomicInteger();
