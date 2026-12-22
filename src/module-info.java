@@ -5,4 +5,5 @@ module Java_Learning {
     requires java.net.http;
     requires java.desktop;
     requires jdk.httpserver;
+    requires jdk.sctp;
 }

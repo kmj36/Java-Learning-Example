@@ -1,18 +1,22 @@
 package t_cryptography.i_CheckSumDemo;
 
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.zip.CRC32;
+import java.util.zip.CRC32C;
 import java.util.zip.CheckedInputStream;
 import java.util.zip.Checksum;
 
-public class CRC32Demo {
+class CRC32Demo {
+    private static final int BufferLength = 8192;
+
     public static String crc32(String path) throws IOException {
         Checksum crc = new CRC32();
-        byte[] buf = new byte[8192];
+        byte[] buf = new byte[BufferLength];
         try (InputStream in = Files.newInputStream(Path.of(path))) {
             int n;
             while((n = in.read(buf)) != -1) {
@@ -22,7 +26,7 @@ public class CRC32Demo {
         return String.format("%08x", crc.getValue());
     }
 
-    public static String crc32_2(String path) throws IOException {
+    public static String crc32Stream(String path) throws IOException {
         Checksum crc = new CRC32();
 
         try(CheckedInputStream in = new CheckedInputStream(Files.newInputStream(Path.of(path)), new CRC32())) {
@@ -31,14 +35,36 @@ public class CRC32Demo {
             return String.format("%08x", value);
         }
     }
+}
 
+class CRC32cDemo {
+    private static final int BufferLength = 8192;
+
+    public static String crc32c(String path) throws IOException {
+        Checksum crc32c = new CRC32C();
+
+        byte[] buf = new byte[BufferLength];
+        try (InputStream in = Files.newInputStream(Path.of(path))) {
+            int n;
+            while( (n = in.read(buf) ) != -1) {
+                crc32c.update(buf, 0, n);
+            }
+        }
+        return String.format("%08x", crc32c.getValue());
+    }
+}
+
+public class CheckSumDemo {
     static void main(String[] args) throws IOException {
         String crc32 = "600b3796";
-        String hash = crc32("photo.jpg");
-        System.out.println(hash);
+        String hash = CRC32Demo.crc32("photo.jpg");
+        System.out.println("photo.jpg CRC32 : " + hash);
         System.out.printf("photo.jpg CRC32 Equal? : %s%n", crc32.equals(hash));
 
-        String hash2 = crc32_2("README.md");
+        String hash2 = CRC32Demo.crc32Stream("README.md");
         System.out.println("README.md : " + hash2);
+
+        String hash3 = CRC32cDemo.crc32c("photo.jpg");
+        System.out.println("photo.jpg CRC32C : " + hash3);
     }
 }
